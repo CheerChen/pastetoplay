@@ -1,0 +1,164 @@
+:root {
+  --accent: #7143ae;
+  --ink: #211c33;
+  --soft: #625e70;
+}
+body {
+  background:
+    radial-gradient(ellipse 48% 390px at 68% 315px, #e6dcff, transparent),
+    linear-gradient(#fcfbff, var(--bg) 800px);
+}
+.wrap {
+  max-width: 1120px;
+}
+.nav {
+  margin-bottom: 0;
+}
+.nav-inner {
+  max-width: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 41% 59%;
+  align-items: center;
+  padding: 32px 0 48px;
+}
+.intro {
+  padding-bottom: 24px;
+}
+h1 {
+  font-size: clamp(3rem, 5.9vw, 4.65rem);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin: 18px 0 24px;
+}
+h1 .accent {
+  color: #7544c2;
+}
+.tagline {
+  font-size: clamp(1rem, 1.7vw, 1.22rem);
+  max-width: 370px;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+.cta-row {
+  margin: 0;
+}
+.tour {
+  text-align: center;
+  min-width: 0;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1.6;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 79% 17% 2%;
+  background: radial-gradient(closest-side, #54358d36, transparent);
+  filter: blur(7px);
+}
+.stage img,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.chapters {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 40px;
+  background: #ffffffc9;
+  box-shadow:
+    0 4px 20px #41306e0e,
+    inset 0 0 0 1px white;
+  padding: 4px;
+}
+.chapters button {
+  appearance: none;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--soft);
+  font: 550 clamp(0.75rem, 1.3vw, 0.9rem) system-ui;
+  padding: 0 clamp(6px, 1.35vw, 18px);
+  min-height: 40px;
+  cursor: pointer;
+}
+.chapters button:hover {
+  background: #efeaf9;
+}
+.chapters [aria-pressed="true"],
+.chapters [aria-pressed="true"]:hover {
+  color: white;
+  background: #312746;
+}
+.chapters .toggle {
+  width: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.toggle::before {
+  content: "";
+  width: 4px;
+  height: 12px;
+  border-inline: 3px solid;
+}
+.toggle.paused::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  margin-left: 10px;
+}
+.caption {
+  font-size: 0.9rem;
+  color: var(--soft);
+  margin: 14px auto 0;
+  min-height: 3em;
+}
+@media (max-width: 800px) {
+  body {
+    background:
+      radial-gradient(ellipse 77% 245px at 53% 530px, #e6dcff, transparent),
+      #faf9fd;
+  }
+  .hero {
+    display: block;
+    padding: 42px 0;
+    text-align: center;
+  }
+  .intro {
+    padding: 0;
+  }
+  .tagline {
+    margin: 0 auto 20px;
+  }
+  .cta-row {
+    justify-content: center;
+  }
+  .tour {
+    max-width: 550px;
+    margin: 10px auto 0;
+  }
+  .stage,
+  .tour-ui {
+    margin-inline: -16px;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    margin: 12px 0 16px;
+  }
+  .chapters button:not(.toggle) {
+    padding: 0 clamp(5px, 2.45vw, 14px);
+  }
+  .caption {
+    font-size: 0.82rem;
+  }
+}

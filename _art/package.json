@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild tour.js --bundle --minify --format=esm --outfile=../assets/tour.js",
+    "postbuild": "node -e \"const fs=require('node:fs'), p='../assets/tour.js'; fs.writeFileSync(p, fs.readFileSync(p,'utf8').replace(/[ \\t]+$/gm,''))\""
+  },
+  "dependencies": {"three": "0.180.0"},
+  "devDependencies": {"esbuild": "0.25.10"}
+}

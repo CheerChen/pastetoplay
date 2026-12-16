@@ -18,3 +18,7 @@ VR video player for Meta Quest. Paste a link, it just plays.
 ## This repo
 
 GitHub Pages source for [pastetoplay.app](https://pastetoplay.app). The app itself is developed in a private repo.
+
+## Homepage animation
+
+`_art/art.js` builds the headset, panorama, projection mesh, theater and history cards in Three.js. `_art/tour.js` controls playback. Run `npm ci && npm run build` inside `_art/` after editing either file. Commit the generated `assets/tour.js` with the sources; GitHub Pages needs no build step. The static fallback is `assets/headset.webp`. Serve the repository root over HTTP to preview the module.

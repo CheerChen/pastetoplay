@@ -8,7 +8,7 @@
 <meta name="description" content="A VR video player for Meta Quest. Paste a link, it just plays — auto-detects flat, VR180, 360, SBS, TB, and dual-fisheye from the actual frames.">
 <meta property="og:title" content="PasteToPlay — VR video player for Meta Quest">
 <meta property="og:description" content="Paste a link, it just plays. Auto-detects flat, VR180, 360, SBS, TB, and dual-fisheye — from the actual frames, not the filename.">
-<meta property="og:image" content="https://pastetoplay.app/assets/screenshot-2.jpg">
+<meta property="og:image" content="https://pastetoplay.app/assets/share.jpg">
 <meta property="og:type" content="website">
 <style>
 :root {
@@ -164,76 +164,6 @@ h1 .accent { color: var(--accent); }
 }
 .btn-ghost:active { transform: scale(0.97); }
 .btn-ghost:hover { background: rgba(255,255,255,0.9); }
-/* Screenshot carousel */
-.carousel {
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0,0,0,0.06);
-  margin-bottom: 64px;
-  position: relative;
-}
-.carousel-track {
-  display: flex;
-  scroll-snap-type: x mandatory;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.carousel-track::-webkit-scrollbar { display: none; }
-.carousel-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-}
-.carousel-slide img {
-  width: 100%;
-  display: block;
-}
-.carousel-dots {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  padding: 12px 0;
-  background: rgba(255,255,255,0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.15);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.2s;
-}
-.carousel-dot.active { background: var(--accent); }
-.carousel-dot:hover { background: rgba(0,0,0,0.3); }
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 1.1rem;
-  color: var(--ink);
-  transition: opacity 0.2s;
-  user-select: none;
-}
-.carousel-arrow:hover { background: rgba(255,255,255,0.9); }
-.carousel-arrow.prev { left: 12px; }
-.carousel-arrow.next { right: 12px; }
 /* Features as translucent glass cards */
 .features {
   display: grid;
@@ -333,6 +263,8 @@ h1 .accent { color: var(--accent); }
   .nav .links { gap: 16px; }
 }
 </style>
+<link rel="stylesheet" href="assets/tour.css">
+<script type="module" src="assets/tour.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -345,9 +277,11 @@ h1 .accent { color: var(--accent); }
       </div>
     </div>
   </nav>
+  <div class="hero">
+  <div class="intro">
   <div class="eyebrow">VR Video Player · Meta Quest 2 / 3 / 3S / Pro</div>
   <h1>Paste a link,<br>it just <span class="accent">plays</span>.</h1>
-  <p class="tagline">Auto-detects flat, VR180, 360, SBS, TB, and dual-fisheye — from the actual frames, not the filename.</p>
+  <p class="tagline">Paste a direct video link. PasteToPlay reads the frames and picks the right view, from a flat screen to full 360°.</p>
   <div class="cta-row">
     <a class="store-badge" href="https://www.meta.com/experiences/pastetoplay-180360-vr-video-player/1231909206675936/">
       <svg class="badge-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -359,17 +293,20 @@ h1 .accent { color: var(--accent); }
       </span>
     </a>
   </div>
-  <div class="carousel">
-    <div class="carousel-track" id="carousel">
-      <div class="carousel-slide"><img src="assets/screenshot-1.jpg" alt="PasteToPlay — address bar and recent links with covers"></div>
-      <div class="carousel-slide"><img src="assets/screenshot-2.jpg" alt="PasteToPlay — flat video with the playback dock"></div>
-      <div class="carousel-slide"><img src="assets/screenshot-4.jpg" alt="PasteToPlay — theater mode with passthrough"></div>
-      <div class="carousel-slide"><img src="assets/screenshot-3.jpg" alt="PasteToPlay — curved screen"></div>
-      <div class="carousel-slide"><img src="assets/screenshot-5.jpg" alt="PasteToPlay — DLNA servers on the local network"></div>
+  </div>
+  <section class="tour" aria-label="How PasteToPlay works">
+    <div class="stage"><img src="assets/headset.webp" alt="A VR headset with a video link ready to play"></div>
+    <div class="tour-ui" hidden>
+      <div class="chapters">
+        <button type="button" aria-pressed="true">Paste</button>
+        <button type="button">Detect</button>
+        <button type="button">Immerse</button>
+        <button type="button">Resume</button>
+        <button type="button" class="toggle" aria-label="Pause animation"></button>
+      </div>
+      <p class="caption"></p>
     </div>
-    <button class="carousel-arrow prev" onclick="carouselMove(-1)" aria-label="Previous">&#8249;</button>
-    <button class="carousel-arrow next" onclick="carouselMove(1)" aria-label="Next">&#8250;</button>
-    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
   </div>
   <div class="features">
     <div class="feature">
@@ -417,64 +354,5 @@ h1 .accent { color: var(--accent); }
     <span><a href="mailto:support@pastetoplay.app">support@pastetoplay.app</a></span> <!-- pg-allow: public support email -->
   </div>
 </div>
-<script>
-(function() {
-  var track = document.getElementById('carousel');
-  var slides = track.children;
-  var dotsContainer = document.getElementById('carousel-dots');
-  var current = 0;
-
-  for (var i = 0; i < slides.length; i++) {
-    (function(idx) {
-      var dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
-      dot.onclick = function() { goTo(idx); };
-      dotsContainer.appendChild(dot);
-    })(i);
-  }
-
-  function updateDots() {
-    var dots = dotsContainer.children;
-    for (var i = 0; i < dots.length; i++) {
-      dots[i].className = 'carousel-dot' + (i === current ? ' active' : '');
-    }
-  }
-
-  function goTo(idx) {
-    current = (idx + slides.length) % slides.length;
-    track.scrollTo({ left: slides[current].offsetLeft, behavior: 'smooth' });
-    updateDots();
-  }
-
-  window.carouselMove = function(dir) {
-    goTo(current + dir);
-  };
-
-  track.addEventListener('scroll', function() {
-    var slideWidth = track.clientWidth;
-    var newIdx = Math.round(track.scrollLeft / slideWidth);
-    if (newIdx !== current) {
-      current = newIdx;
-      updateDots();
-    }
-  });
-
-  // Auto-rotate every 4s, pause on hover/touch
-  var autoTimer = null;
-  function startAuto() {
-    stopAuto();
-    autoTimer = setInterval(function() { goTo(current + 1); }, 4000);
-  }
-  function stopAuto() {
-    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-  }
-  var carousel = track.parentElement;
-  carousel.addEventListener('mouseenter', stopAuto);
-  carousel.addEventListener('mouseleave', startAuto);
-  carousel.addEventListener('touchstart', stopAuto, { passive: true });
-  carousel.addEventListener('touchend', function() { setTimeout(startAuto, 3000); }, { passive: true });
-  startAuto();
-})();
-</script>
 </body>
 </html>
