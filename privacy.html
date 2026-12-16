@@ -163,7 +163,7 @@ a:hover { text-decoration: underline; }
     </div>
   </nav>
   <h1>Privacy Policy</h1>
-  <p class="date">Effective date: 2026-08-14</p>
+  <p class="date">Effective date: 2026-12-16</p>
   <p class="intro">PasteToPlay is a VR video player for Meta Quest, developed by an
   individual as a personal project. This policy describes what the app does and
   does not do with data.</p>
@@ -179,11 +179,28 @@ a:hover { text-decoration: underline; }
   No usage data, telemetry, or crash reports are sent anywhere.</p>
 
   <h2>Data stored on your device</h2>
-  <p>The only data the app stores is a list of recently pasted video URLs and
-  per-link resume positions, kept on the headset using Unity PlayerPrefs. This
-  data is never transmitted to the developer or any third party. You can clear it
-  in-app at any time using the Clear button next to the Recent links list, and it
-  is deleted when you uninstall the app.</p>
+  <p>Everything the app remembers stays on the headset. None of it is sent to the
+  developer or any third party.</p>
+  <ul>
+    <li><strong>Recent links.</strong> The video URLs you paste or type.</li>
+    <li><strong>For each recent link:</strong> where you stopped watching, the
+    video's length, the format you watched it in (view, stereo and lens), and a
+    small cover image taken from a frame of the video near where you stopped.</li>
+    <li><strong>For DLNA videos:</strong> where you stopped watching and the
+    format you watched it in.</li>
+    <li><strong>Display preferences.</strong> Screen size, passthrough, curved
+    screen and follow for flat videos; how DLNA folders are sorted and shown;
+    whether Recent links show as a list or a grid.</li>
+    <li><strong>Temporary playback buffer.</strong> When a video plays through the
+    app's fallback player, part of it is buffered in a file in the app's cache
+    folder. The file is deleted when playback stops. A file left behind, for
+    example when the app is closed abruptly, is removed the next time the
+    fallback player starts if it is older than 24 hours.</li>
+  </ul>
+  <p>The Clear button next to Recent links removes the recent links together with
+  their resume positions, formats and cover images. Resume positions and formats
+  of DLNA videos are kept until you uninstall the app. Uninstalling the app
+  deletes everything it stored.</p>
 
   <h2>Network connections the app makes</h2>
   <ul>
@@ -192,11 +209,20 @@ a:hover { text-decoration: underline; }
     these URLs.</li>
     <li><strong>DLNA servers on your local network.</strong> When you use the DLNA
     browser, the app sends SSDP multicast and HTTP requests to DLNA media servers
-    on your LAN that you select.</li>
-    <li><strong>Local read-ahead proxy.</strong> The app runs a proxy on
-    <code>127.0.0.1</code> (localhost) inside the device for buffered playback.
-    This never leaves the headset.</li>
+    on your LAN that you select, including for the cover art those servers list.</li>
+    <li><strong>Meta Horizon Store license check.</strong> When the app starts, it
+    asks Meta's platform service, through the headset's system software, whether
+    your Meta account is entitled to the app. Meta handles this request under its
+    own privacy policy. The app adds nothing about what you watch.</li>
+    <li><strong>Local read-ahead proxy.</strong> For the fallback player, the app
+    runs a proxy on <code>127.0.0.1</code> (localhost) inside the device for
+    buffered playback. This never leaves the headset.</li>
   </ul>
+
+  <h2>Passthrough</h2>
+  <p>When you turn on passthrough for a flat video, the headset's system draws
+  your surroundings. The app requests no camera permission and never receives
+  camera images.</p>
 
   <h2>Android permissions</h2>
   <ul>
