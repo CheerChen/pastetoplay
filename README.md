@@ -6,11 +6,11 @@ VR video player for Meta Quest. Paste a link, it just plays.
 
 ## What it does
 
-- Paste a video URL from the Quest clipboard, or type one with the in-app keyboard; paste several links, one per line, to play them as a queue
+- Paste a video URL from the Quest clipboard, or type one with the Quest system keyboard; paste several links together to play them in order
 - Auto-detects flat, VR180, 360, SBS, TB, and dual-fisheye from the actual video frames, and remembers each video's format
-- Theater mode for flat videos: passthrough, curved screen, follow your view
+- Environments from one menu on the playback dock: Sunset, passthrough or the dark room; for flat videos, a resizable, curved screen that can follow your view
 - Recent links with covers; resume playback for direct links and DLNA
-- DLNA browsing from media servers on your local network
+- DLNA browsing from media servers on your local network; the home panel resizes to three sizes, up to 20 covers at once
 - Native ExoPlayer decoding: MP4, HLS, DASH, SmoothStreaming
 - UI in English, 简体中文, 繁體中文, 日本語, 한국어
 - No accounts, no analytics, no server

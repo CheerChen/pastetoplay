@@ -164,52 +164,154 @@ h1 .accent { color: var(--accent); }
 }
 .btn-ghost:active { transform: scale(0.97); }
 .btn-ghost:hover { background: rgba(255,255,255,0.9); }
-/* Features as translucent glass cards */
-.features {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 56px;
+/* Headset captures: one real capture per feature */
+.captures {
+  margin-bottom: 64px;
 }
-.feature {
-  padding: 28px 24px;
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  box-shadow: var(--glass-shadow);
+.captures > header {
+  max-width: 620px;
+  margin-bottom: 40px;
 }
-.feature .glyph {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: rgba(184, 132, 42, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
+.captures h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+  margin-bottom: 12px;
 }
-.feature .glyph svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--accent);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.feature h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-.feature p {
-  font-size: 0.92rem;
+.captures .lead {
+  font-size: 1.05rem;
   color: var(--soft);
   line-height: 1.45;
 }
+.capture {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+.capture:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+.capture:nth-of-type(even) .shot { order: 2; }
+.capture .shot {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1c1934;
+  box-shadow: var(--card-shadow);
+}
+.capture .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.capture h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+.capture p {
+  font-size: 0.98rem;
+  color: var(--soft);
+  line-height: 1.5;
+}
+.also {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 8px;
+  list-style: none;
+}
+.also strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.also li {
+  font-size: 0.9rem;
+  color: var(--soft);
+  line-height: 1.45;
+}
+.capture .note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.capture .shot { cursor: zoom-in; }
+.lightbox {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: transparent;
+  overflow: hidden;
+}
+.lightbox::backdrop {
+  background: rgba(14, 12, 24, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox figure {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 56px 72px 28px;
+}
+.lightbox img {
+  display: block;
+  max-width: min(100%, 1600px);
+  max-height: calc(100dvh - 130px);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+.lightbox figcaption {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+.lightbox button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.lightbox button:hover { background: rgba(255, 255, 255, 0.26); }
+.lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox .close { top: 16px; right: 16px; }
+.lightbox .prev, .lightbox .next { top: 50%; transform: translateY(-50%); }
+.lightbox .prev { left: 16px; }
+.lightbox .next { right: 16px; }
+.lightbox[open] img { animation: lb-in 0.22s cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] img { animation: none; }
+}
+@media (max-width: 640px) {
+  .lightbox figure { padding: 64px 12px 20px; }
+  .lightbox .prev, .lightbox .next { top: auto; bottom: 16px; transform: none; }
+  .lightbox img { max-height: calc(100dvh - 170px); }
+}
+.captures .credit {
+  margin-top: 32px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.captures .credit a { color: inherit; }
 /* Spec strip */
 .spec-strip {
   display: flex;
@@ -258,7 +360,9 @@ h1 .accent { color: var(--accent); }
   .btn { transition: none; }
 }
 @media (max-width: 640px) {
-  .features { grid-template-columns: 1fr; }
+  .capture, .capture:nth-of-type(even) { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
+  .capture:nth-of-type(even) .shot { order: 0; }
+  .also { grid-template-columns: 1fr; gap: 16px; }
   .spec-strip { gap: 24px; }
   .nav .links { gap: 16px; }
 }
@@ -308,38 +412,55 @@ h1 .accent { color: var(--accent); }
     </div>
   </section>
   </div>
-  <div class="features">
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><path d="M9 3h6a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3V4a1 1 0 0 1 1-1z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>Paste to play</h3>
-      <p>Paste a link from the Quest clipboard, or type one with the in-app keyboard. Paste several links, one per line, and they play one after another.</p>
-    </div>
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M7 12a5 5 0 0 1 10 0"/><circle cx="12" cy="12" r="1.5"/></svg></div>
-      <h3>Auto format detection</h3>
-      <p>Flat, 180° or 360°; mono, side-by-side or top-bottom; rectilinear, equirectangular or dual-fisheye, read from the video frames. Correct it from the dock, and each video remembers its format.</p>
-    </div>
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 6c6-2 12-2 18 0v11c-6-2-12-2-18 0z"/><path d="M8 21h8"/></svg></div>
-      <h3>Theater mode</h3>
-      <p>For flat videos, turn on passthrough to keep your room around you, curve the screen, or let it follow your view when you turn or lie down. Your screen size and these choices carry over to the next video.</p>
-    </div>
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></div>
-      <h3>Recent links</h3>
-      <p>Videos you watched show a cover from where you stopped. Pick one to resume, in a grid or a list.</p>
-    </div>
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><circle cx="7" cy="7" r="0.5" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="0.5" fill="currentColor" stroke="none"/></svg></div>
-      <h3>DLNA browsing</h3>
-      <p>Browse media servers on your local network, sorted by name or date, and step through a folder with previous and next. DLNA videos resume too.</p>
-    </div>
-    <div class="feature">
-      <div class="glyph"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></svg></div>
-      <h3>Native playback</h3>
-      <p>MP4 links and HLS, DASH or SmoothStreaming streams, decoded with ExoPlayer and buffered up to a minute ahead.</p>
-    </div>
-  </div>
+  <section class="captures" aria-labelledby="captures-title">
+    <header>
+      <div class="eyebrow">Captured on Meta Quest 3</div>
+      <h2 id="captures-title">What you see in the headset</h2>
+      <p class="lead">System captures of PasteToPlay 1.4, only cropped and leveled. The passthrough shot is marked: the headset cannot capture passthrough.</p>
+    </header>
+    <figure class="capture">
+      <a class="shot" href="assets/captures/paste-2560.webp"><img src="assets/captures/paste-1280.webp" srcset="assets/captures/paste-1280.webp 1280w, assets/captures/paste-2560.webp 2560w" sizes="(max-width: 640px) 100vw, 580px" width="1280" height="720" loading="lazy" alt="The home panel in the Sunset environment, with an empty link field and the Direct link and DLNA tabs"></a>
+      <figcaption>
+        <h3>Paste to play</h3>
+        <p>Paste a direct video link, or type it with the Quest system keyboard. Paste several links together and they play in order.</p>
+      </figcaption>
+    </figure>
+    <figure class="capture">
+      <a class="shot" href="assets/captures/watch-2560.webp"><img src="assets/captures/watch-1280.webp" srcset="assets/captures/watch-1280.webp 1280w, assets/captures/watch-2560.webp 2560w" sizes="(max-width: 640px) 100vw, 580px" width="1280" height="720" loading="lazy" alt="A flat video of a seaside village on a large screen, with the playback dock below it"></a>
+      <figcaption>
+        <h3>The right view, automatically</h3>
+        <p>PasteToPlay reads the picture, not the filename: flat, 180° or 360°, side-by-side or top-bottom 3D, and dual-fisheye. If it looks wrong, change the format on the playback dock. That link keeps your choice.</p>
+      </figcaption>
+    </figure>
+    <figure class="capture">
+      <a class="shot" href="assets/captures/theater-2560.webp"><img src="assets/captures/theater-1280.webp" srcset="assets/captures/theater-1280.webp 1280w, assets/captures/theater-2560.webp 2560w" sizes="(max-width: 640px) 100vw, 580px" width="1280" height="720" loading="lazy" alt="A curved screen playing a portrait behind a rainy window, floating in a living room, with the playback dock below"></a>
+      <figcaption>
+        <h3>Your room, a theater</h3>
+        <p>For flat videos, turn on passthrough to float the screen in your room. Resize it, curve it around you, or let it follow your view as you lie down.</p>
+        <p class="note">Simulated passthrough: the screen and dock are a real capture; the room is a stock photo.</p>
+      </figcaption>
+    </figure>
+    <figure class="capture">
+      <a class="shot" href="assets/captures/environment-2560.webp"><img src="assets/captures/environment-1280.webp" srcset="assets/captures/environment-1280.webp 1280w, assets/captures/environment-2560.webp 2560w" sizes="(max-width: 640px) 100vw, 580px" width="1280" height="720" loading="lazy" alt="A starry mountain video on the screen with the environment menu open on the playback dock"></a>
+      <figcaption>
+        <h3>Pick your surroundings</h3>
+        <p>Watch in front of a Sunset mountain view, in your own room with passthrough, or in the dark. One menu on the playback dock switches between them.</p>
+      </figcaption>
+    </figure>
+    <figure class="capture">
+      <a class="shot" href="assets/captures/dlna-2560.webp"><img src="assets/captures/dlna-1280.webp" srcset="assets/captures/dlna-1280.webp 1280w, assets/captures/dlna-2560.webp 2560w" sizes="(max-width: 640px) 100vw, 580px" width="1280" height="720" loading="lazy" alt="A DLNA folder shown as a grid of twenty video covers on the largest home panel size"></a>
+      <figcaption>
+        <h3>Your NAS, on the big screen</h3>
+        <p>Browse a DLNA server on your local network. Drag a corner of the home panel to switch between three sizes; the largest shows 20 covers at once. Pick up an episode where you left off, or start it again.</p>
+      </figcaption>
+    </figure>
+    <ul class="also">
+      <li><strong>Recent links</strong>Each video shows a cover from where you stopped. Pick one to resume, in a grid or a list.</li>
+      <li><strong>Remembers your setup</strong>Each link keeps its format; screen size, curve and environment carry over to the next video.</li>
+      <li><strong>Native playback</strong>MP4 links and HLS, DASH or SmoothStreaming streams, decoded with ExoPlayer and buffered up to a minute ahead.</li>
+    </ul>
+    <p class="credit">Quest 3 captures, PasteToPlay 1.4.0. Sample videos and the passthrough room are made from <a href="https://unsplash.com/license">Unsplash</a> and <a href="https://www.pexels.com/license/">Pexels</a> photos.</p>
+  </section>
   <div class="spec-strip">
     <div class="spec"><div class="label">Platform</div><div class="value">Meta Quest 2 / 3 / 3S / Pro</div></div>
     <div class="spec"><div class="label">Languages</div><div class="value">English · 简体中文 · 繁體中文 · 日本語 · 한국어</div></div>
@@ -354,5 +475,49 @@ h1 .accent { color: var(--accent); }
     <span><a href="mailto:support@pastetoplay.app">support@pastetoplay.app</a></span> <!-- pg-allow: public support email -->
   </div>
 </div>
+<dialog class="lightbox" aria-label="Headset capture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="close" aria-label="Close">×</button>
+  <button type="button" class="prev" aria-label="Previous capture">‹</button>
+  <button type="button" class="next" aria-label="Next capture">›</button>
+</dialog>
+<script>
+(() => {
+  const box = document.querySelector(".lightbox");
+  if (!box || !box.showModal) return; // no <dialog>: links open the image itself
+  const shots = [...document.querySelectorAll(".capture .shot")];
+  const img = box.querySelector("img");
+  const cap = box.querySelector("figcaption");
+  let i = 0;
+  const show = (n) => {
+    i = (n + shots.length) % shots.length;
+    const s = shots[i], fig = s.closest(".capture");
+    img.src = s.href;
+    img.alt = s.querySelector("img").alt;
+    cap.textContent = fig.querySelector("h3").textContent + (fig.querySelector(".note") ? " · simulated passthrough" : "");
+    img.style.animation = "none"; img.offsetWidth; img.style.animation = "";
+  };
+  shots.forEach((s, n) => s.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); show(n); box.showModal();
+  }));
+  box.querySelector(".close").onclick = () => box.close();
+  box.querySelector(".prev").onclick = () => show(i - 1);
+  box.querySelector(".next").onclick = () => show(i + 1);
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.tagName === "FIGURE") box.close(); });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+  });
+  box.addEventListener("close", () => shots[i].focus());
+})();
+</script>
 </body>
 </html>
